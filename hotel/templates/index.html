@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Reservation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body data-today="{{ today }}">
+  <header class="masthead">
+    <div class="wrap nav">
+      <a class="wordmark" href="/">Hotel Reservations</a>
+      <nav aria-label="Main"><a href="#search">Find a room</a><a href="#account">Account</a></nav>
+    </div>
+    <div class="wrap hero">
+      <p class="eyebrow">Software Engineering PBL</p>
+      <h1>Find a room for your stay</h1>
+      <p>Check availability, review the price and reserve with pay at hotel.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="search-panel" id="search" aria-labelledby="search-title">
+      <h2 id="search-title">Room search</h2>
+      <form id="search-form" class="search-grid">
+        <label>Check-in <input name="check_in" type="date" min="{{ today }}" required></label>
+        <label>Check-out <input name="check_out" type="date" min="{{ today }}" required></label>
+        <label>Guests <input name="guests" type="number" min="1" max="4" value="1" required></label>
+        <label>Room type <select name="room_type"><option value="">Any type</option><option>Standard</option><option>Deluxe</option><option>Family</option></select></label>
+        <button>Search rooms</button>
+      </form>
+      <p class="feedback" id="room-message" role="status"></p>
+      <div id="room-results" class="room-grid"></div>
+    </section>
+    <section class="section" id="account" aria-labelledby="account-title">
+      <h2 id="account-title">Account</h2>
+      <p class="feedback" id="account-message" role="status"></p>
+      <div id="guest-access" hidden class="account-grid">
+        <form id="login">
+          <h3>Sign in</h3>
+          <label>Email <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+          <button>Sign in</button>
+        </form>
+        <form id="register">
+          <h3>Create a guest account</h3>
+          <label>Name <input name="name" autocomplete="name" maxlength="80" required></label>
+          <label>Email <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+          <label>Password <input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
+          <button>Create account</button>
+        </form>
+      </div>
+      <div id="signed-in" hidden>
+        <p id="account-name"></p>
+        <button id="logout" class="secondary">Sign out</button>
+      </div>
+    </section>
+    <section class="section" id="bookings" aria-labelledby="booking-title" hidden>
+      <h2 id="booking-title"></h2>
+      <p id="booking-message" class="feedback" role="status"></p>
+      <div id="booking-results" class="record-list"></div>
+    </section>
+    <section class="section" id="staff" aria-labelledby="staff-title" hidden>
+      <h2 id="staff-title">Room status</h2>
+      <p class="feedback" id="staff-message" role="status"></p>
+      <div id="staff-results" class="record-list"></div>
+    </section>
+    <noscript>Enable JavaScript to use this demo.</noscript>
+  </main>
+  <footer><div class="wrap">Classroom prototype · Pay-at-hotel demo</div></footer>
+</body>
+</html>
